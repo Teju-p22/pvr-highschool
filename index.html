@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PVR High School</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #fdf6f9;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px 20px;
+      background: #f8d7e3;
+      border-bottom: 5px solid #f4b9cf;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      color: #444;
+    }
+
+    header p {
+      margin: 5px 0 0;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: #666;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    nav button {
+      background: #f4b9cf;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    nav button:hover {
+      background: #ec9eb9;
+      transform: scale(1.05);
+    }
+
+    section {
+      display: none;
+      padding: 30px 20px;
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    h2 {
+      color: #444;
+      margin-bottom: 15px;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      background: #f8d7e3;
+      color: #333;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 25px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: none;
+    }
+
+    .back-btn:hover {
+      background: #f4b9cf;
+      transform: scale(1.05);
+    }
+
+    .back-home-btn {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      background: #d5e8f6;
+      color: #333;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 25px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: none;
+    }
+
+    .back-home-btn:hover {
+      background: #a9d0f2;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PVR HIGH SCHOOL</h1>
+    <p>Passion. Vision. Result.</p>
+  </header>
+
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('about')">About Us</button>
+    <button onclick="showPage('academics')">Academics</button>
+    <button onclick="showPage('gallery')">Gallery</button>
+    <button onclick="showPage('contact')">Contact</button>
+  </nav>
+
+  <!-- Sections -->
+  <section id="home" class="active">
+    <h2>Welcome to PVR High School</h2>
+    <p>At PVR High School, we believe in nurturing young minds with knowledge, discipline, and creativity. Our mission is to guide every student toward excellence through quality education and strong values.</p>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>PVR High School stands for <strong>Passion. Vision. Result.</strong> We focus on holistic development by combining academic learning with extracurricular growth. Our faculty is committed to creating a nurturing environment for every student.</p>
+    <p><strong>Faculty:</strong></p>
+    <ul style="list-style: none; padding: 0;">
+      <li>Principal – [Name]</li>
+      <li>Vice Principal – [Name]</li>
+      <li>Math Teacher – [Name]</li>
+      <li>Science Teacher – [Name]</li>
+      <li>English Teacher – [Name]</li>
+    </ul>
+  </section>
+
+  <section id="academics">
+    <h2>Academics</h2>
+    <p>We offer a well-structured curriculum designed to build strong academic foundations. Alongside core subjects, we also encourage participation in science fairs, Olympiads, and cultural events.</p>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <p>[School event photos will be added here]</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p><strong>Address:</strong> PVR High School, Vanaparthy</p>
+    <p><strong>Phone:</strong> +91-XXXXXXXXXX</p>
+    <p><strong>Email:</strong> info@pvrhighschool.com</p>
+    <p><a href="https://maps.app.goo.gl/3z3v51igtuoBtMaY7?g_st=ipc" target="_blank">📍 View on Google Maps</a></p>
+  </section>
+
+  <!-- Back Buttons -->
+  <button class="back-btn" onclick="goBack()">⬅ Back</button>
+  <button class="back-home-btn" onclick="showPage('home')">🏠 Back to Home</button>
+
+  <script>
+    let historyStack = ['home']; 
+
+    function showPage(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+
+      if (id !== 'home') {
+        document.querySelector('.back-btn').style.display = 'block';
+        document.querySelector('.back-home-btn').style.display = 'block';
+        historyStack.push(id);
+      } else {
+        document.querySelector('.back-btn').style.display = 'none';
+        document.querySelector('.back-home-btn').style.display = 'none';
+        historyStack = ['home'];
+      }
+    }
+
+    function goBack() {
+      if (historyStack.length > 1) {
+        historyStack.pop(); 
+        const prevPage = historyStack[historyStack.length - 1];
+        showPage(prevPage);
+      } else {
+        showPage('home');
+      }
+    }
+  </script>
+</body>
+</html>
